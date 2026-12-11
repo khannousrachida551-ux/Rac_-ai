@@ -1,0 +1,6 @@
+{
+  "name": "RAC AI",
+  "description": "منصة ذكاء اصطناعي عربية شاملة بواجهة RTL للمحادثة، إنشاء الصور والفيديو، الصوت والترجمة، الكتابة والبرمجة، تحليل PDF، والتعليم والاختبارات.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

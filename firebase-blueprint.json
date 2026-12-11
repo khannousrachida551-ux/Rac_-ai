@@ -1,0 +1,185 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account profile and AI workspace preferences for RAC AI",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name"
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address"
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Google profile photo URL"
+        },
+        "preferredTone": {
+          "type": "string",
+          "enum": ["professional", "creative", "concise", "academic"],
+          "description": "Default Arabic AI response tone"
+        },
+        "preferredModel": {
+          "type": "string",
+          "enum": ["gemini-4-hydrogen", "gemini-3.5-flash-lite"],
+          "description": "Preferred Gemini model tier"
+        },
+        "totalMessages": {
+          "type": "integer",
+          "description": "Total AI messages sent by the user"
+        },
+        "totalGenerations": {
+          "type": "integer",
+          "description": "Total creative studio outputs generated"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["userId", "displayName", "preferredTone", "preferredModel", "totalMessages", "totalGenerations", "createdAt", "updatedAt"]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "A saved AI conversation or studio session in RAC AI",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID"
+        },
+        "title": {
+          "type": "string",
+          "description": "Session title"
+        },
+        "toolCategory": {
+          "type": "string",
+          "enum": ["chat", "writing", "coding", "translation", "pdf", "education", "media"],
+          "description": "RAC AI workspace tool category"
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "description": "Preview snippet of the last message"
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Count of messages in the session"
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether session is pinned to top"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last activity"
+        }
+      },
+      "required": ["userId", "title", "toolCategory", "lastMessagePreview", "messageCount", "pinned", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual turn inside a RAC AI conversation session",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID"
+        },
+        "sessionId": {
+          "type": "string",
+          "description": "Parent ChatSession document ID"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"],
+          "description": "Sender role"
+        },
+        "content": {
+          "type": "string",
+          "description": "Message text content"
+        },
+        "toolTag": {
+          "type": "string",
+          "description": "Optional tool tag label"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when message was recorded"
+        }
+      },
+      "required": ["userId", "sessionId", "role", "content", "createdAt"]
+    },
+    "SavedCreation": {
+      "title": "SavedCreation",
+      "description": "Saved studio output (quizzes, PDF summaries, storyboards, translations, code)",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID"
+        },
+        "creationType": {
+          "type": "string",
+          "enum": ["image", "video_storyboard", "quiz", "pdf_analysis", "translation", "writing", "code"],
+          "description": "Type of saved studio item"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of creation"
+        },
+        "prompt": {
+          "type": "string",
+          "description": "Prompt or input used"
+        },
+        "resultSummary": {
+          "type": "string",
+          "description": "Generated text summary or output"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation"
+        }
+      },
+      "required": ["userId", "creationType", "title", "prompt", "resultSummary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User account document and AI preferences"
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "User chat and tool history sessions"
+    },
+    "/users/{userId}/sessions/{sessionId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a user chat session"
+    },
+    "/users/{userId}/creations/{creationId}": {
+      "schema": { "$ref": "#/entities/SavedCreation" },
+      "description": "Saved AI studio outputs and study items"
+    }
+  }
+}
